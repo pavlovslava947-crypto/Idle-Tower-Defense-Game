@@ -16,7 +16,9 @@ public class SoundtrackFadeOut : MonoBehaviour
     private AudioSource _audioSource;
     private bool _isFading = false;
     private int _index;
+    private int _nextIndex;
     private float _defaultVolume;
+    private int _lastIdex = -1;
     
     void Awake()
     {
@@ -74,7 +76,18 @@ public class SoundtrackFadeOut : MonoBehaviour
 
     private void PlayNextSound()
     {
-        _index = Random.Range(0, _soundtracks.Length);
+        if (_audioSource == null || _soundtracks.Length == 0) return;
+
+        _nextIndex = Random.Range(0, _soundtracks.Length - 1);
+
+        if (_nextIndex >= _lastIdex && _lastIdex != -1)
+        {
+            _nextIndex++;
+        }
+
+        _index = _nextIndex;
+
+        _lastIdex = _index;
 
         _audioSource.clip = _soundtracks[_index];
         _audioSource.volume = _defaultVolume;

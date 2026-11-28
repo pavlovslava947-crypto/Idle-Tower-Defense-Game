@@ -6,9 +6,8 @@ public class BossMover : MonoBehaviour
     [SerializeField] private BossData _bossScrObj;
     [SerializeField] private float _radius = 2f;
     [SerializeField] private float _leaveDistance = 40f; // На какое расстояние от башни уехать перед удалением
-    [SerializeField] private float _maxTime = 2.497f;
-
-    private float _soundTimer;
+    [SerializeField] private float _soundColdown = 1f;
+   
     [SerializeField] private bool _isMoving = true;
     private bool _isLeaving = false;
     private Vector3 _leaveDirection;
@@ -16,7 +15,6 @@ public class BossMover : MonoBehaviour
 
     void Start()
     {
-        _soundTimer = _maxTime;
         _wheelAnim = GetComponentInChildren<Animator>();
         var tower = FindAnyObjectByType<TowerHealth>();
         if (tower != null)
@@ -26,7 +24,7 @@ public class BossMover : MonoBehaviour
 
         if (SoundManager.Instance != null)
         {
-            SoundManager.Instance.PlaySound(5, 1, 2);
+            SoundManager.Instance.PlaySound(5);
         }
 
         RotateTo(_tower.position);
@@ -34,18 +32,10 @@ public class BossMover : MonoBehaviour
 
     void Update()
     {
-        if (_soundTimer > 0f)
-        {
-            _soundTimer -= Time.deltaTime;
-        }
 
-        if (_soundTimer <= 0f)
+        if (SoundManager.Instance != null)
         {
-            if (SoundManager.Instance != null)
-            {
-                SoundManager.Instance.PlaySound(6);
-            }
-            _soundTimer = _maxTime;
+            SoundManager.Instance.PlaySound(6, 1, _soundColdown);
         }
 
         if (!_isMoving || _tower == null) return;
@@ -57,9 +47,9 @@ public class BossMover : MonoBehaviour
                 transform.position,
                 targetPos,
                 _bossScrObj.Speed * Time.deltaTime
-            
+
             );
-        
+
             if (Vector3.Distance(transform.position, _tower.position) <= _radius)
             {
                 if (_wheelAnim != null) _wheelAnim.enabled = false;
@@ -78,9 +68,9 @@ public class BossMover : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Запускает отъезд грузовика от башни с последующим уничтожением объекта.
-    /// </summary>
+   
+    // Запускает отъезд грузовика от башни с последующим уничтожением объекта.
+    
     public void StartLeaving()
     {
         if (_isLeaving || _tower == null) return;
@@ -98,7 +88,6 @@ public class BossMover : MonoBehaviour
         _leaveDirection = awayDir.normalized;
         RotateTowardsDirection(_leaveDirection);
 
-        // Если аниматор двигает позицию — проверь клип!
         if (_wheelAnim != null) _wheelAnim.enabled = true;
 
         _isLeaving = true;

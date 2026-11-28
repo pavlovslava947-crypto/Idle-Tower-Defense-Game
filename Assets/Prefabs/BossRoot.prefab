@@ -1088,9 +1088,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1422652017086889478}
   - component: {fileID: 7749030468803694755}
-  - component: {fileID: 8976578149254398449}
-  - component: {fileID: -4693958434761542587}
-  - component: {fileID: -8559911738644541483}
   - component: {fileID: 2095758813255159867}
   - component: {fileID: 2181581405180041}
   m_Layer: 0
@@ -1109,7 +1106,7 @@ Transform:
   m_GameObject: {fileID: 1159072984477613448}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.95, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1140,55 +1137,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossMover
   _bossScrObj: {fileID: 11400000, guid: 5ba9728b64da81f4d89569078d3fd641, type: 2}
   _radius: 6
-  _maxTime: 1.4
+  _leaveDistance: 40
+  _soundColdown: 1
   _isMoving: 1
---- !u!114 &8976578149254398449
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1159072984477613448}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 534174bf4b097a447b762f0ffa3e580a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  _health: 100
-  _bossData: {fileID: 11400000, guid: 5ba9728b64da81f4d89569078d3fd641, type: 2}
---- !u!114 &-4693958434761542587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1159072984477613448}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: afccc988b2349bf4ba48e4ae24219eea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossAttacker
-  _firePoint: {fileID: 5090544266492174768}
-  _maxTime: 5
-  _distance: 15
-  _towerLayer:
-    serializedVersion: 2
-    m_Bits: 8
-  _damage: 30
---- !u!114 &-8559911738644541483
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1159072984477613448}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53cdb50e3a6e791439950812d4f26ce5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TargetPoint
-  _targetTransform: {fileID: 853524401845425935}
-  _aimPoint: {x: 0, y: 0, z: 0}
 --- !u!65 &2095758813255159867
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1208,8 +1159,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6.7227077, y: 2.730972, z: 13.603035}
-  m_Center: {x: -4.8526897, y: 0.8654851, z: -12.45326}
+  m_Size: {x: 5.1773376, y: 3.159645, z: 13.968682}
+  m_Center: {x: -0.2011491, y: 0.65114856, z: -0.15857077}
 --- !u!114 &2181581405180041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2701,7 +2652,7 @@ Transform:
   m_GameObject: {fileID: 2418420984933889992}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.3244328, y: 2.130972, z: -16.69074}
+  m_LocalPosition: {x: 0.44674397, y: 2.1729717, z: -4.3213143}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2735,7 +2686,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20175b0334603846877ea35073ea27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyEnemy
-  maxHealth: 500
+  maxHealth: 5000
 --- !u!114 &4642399148726092977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4786,7 +4737,7 @@ Transform:
   m_GameObject: {fileID: 3709771971255443842}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.383633, y: 2.130972, z: -15.27748}
+  m_LocalPosition: {x: -0.6124563, y: 2.1729717, z: -2.9080539}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4820,7 +4771,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20175b0334603846877ea35073ea27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyEnemy
-  maxHealth: 500
+  maxHealth: 5000
 --- !u!114 &5951834066122773243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7139,7 +7090,7 @@ Transform:
   m_GameObject: {fileID: 6226379887812204147}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.347539, y: 2.1309714, z: -14.728062}
+  m_LocalPosition: {x: 0.42363787, y: 2.1729712, z: -2.3586354}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7173,7 +7124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20175b0334603846877ea35073ea27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyEnemy
-  maxHealth: 500
+  maxHealth: 5000
 --- !u!114 &4002121150717912330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7605,7 +7556,7 @@ Transform:
   m_GameObject: {fileID: 6513255257488716219}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.061177, y: 1.7, z: -17.359426}
+  m_LocalPosition: {x: -1.29, y: 1.742, z: -4.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8095,7 +8046,7 @@ Transform:
   m_GameObject: {fileID: 6869410596381744552}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: -4.626734, y: 0, z: -12.684202}
+  m_LocalPosition: {x: -0.18, y: 0, z: -0.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8802,7 +8753,7 @@ Transform:
   m_GameObject: {fileID: 7382635079626858101}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.525276, y: 2.130972, z: -11.762069}
+  m_LocalPosition: {x: -0.75409937, y: 2.1729717, z: 0.6073575}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8836,7 +8787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20175b0334603846877ea35073ea27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyEnemy
-  maxHealth: 500
+  maxHealth: 5000
 --- !u!114 &546777245919718668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8985,7 +8936,7 @@ Transform:
   m_GameObject: {fileID: 7448930430828304355}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.3902946, y: 2.130972, z: -13.686878}
+  m_LocalPosition: {x: -0.61911774, y: 2.1729717, z: -1.317452}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9019,7 +8970,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20175b0334603846877ea35073ea27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyEnemy
-  maxHealth: 500
+  maxHealth: 5000
 --- !u!114 &485547349208130714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9553,7 +9504,7 @@ Transform:
   m_GameObject: {fileID: 7925633890479312098}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.4494355, y: 2.130972, z: -12.593177}
+  m_LocalPosition: {x: 0.32174134, y: 2.1729717, z: -0.22375059}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9587,7 +9538,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20175b0334603846877ea35073ea27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyEnemy
-  maxHealth: 500
+  maxHealth: 5000
 --- !u!114 &873533914161987483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9792,7 +9743,7 @@ Transform:
   m_GameObject: {fileID: 7985310563510738811}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.3345973, y: 2.1309714, z: -18.142584}
+  m_LocalPosition: {x: 0.43657947, y: 2.1729712, z: -5.7731576}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9826,7 +9777,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20175b0334603846877ea35073ea27d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DummyEnemy
-  maxHealth: 500
+  maxHealth: 5000
 --- !u!114 &1095339913929026562
 MonoBehaviour:
   m_ObjectHideFlags: 0
