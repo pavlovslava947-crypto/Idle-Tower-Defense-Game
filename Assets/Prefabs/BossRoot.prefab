@@ -1136,7 +1136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMover
   _bossScrObj: {fileID: 11400000, guid: 5ba9728b64da81f4d89569078d3fd641, type: 2}
-  _radius: 6
+  _radius: 20
   _leaveDistance: 40
   _soundColdown: 1
   _isMoving: 1
