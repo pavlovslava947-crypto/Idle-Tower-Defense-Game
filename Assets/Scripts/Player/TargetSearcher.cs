@@ -14,7 +14,7 @@ public class TargetSearcher : MonoBehaviour
     private float _timer;
    
 
-    private readonly Collider[] _hitBuffer = new Collider[32]; // Предвыделенный буфер для WebGL
+    private readonly Collider[] _hitBuffer = new Collider[32]; 
 
     private void Start()
     {
@@ -39,7 +39,6 @@ public class TargetSearcher : MonoBehaviour
         {
             var enemyCollider = _hitBuffer[i];
 
-            // Проверяем, жива ли цель (если есть IDamageable)
             if (enemyCollider.TryGetComponent<IDamageable>(out var damageable) && damageable.CurrentHealth <= 0)
                 continue;
 
@@ -73,7 +72,6 @@ public class TargetSearcher : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        // Визуализация радиуса атаки башне/стрелка в эдиторе
         Gizmos.color = new Color(1f, 0.92f, 0.016f, 0.25f);
         Gizmos.DrawSphere(transform.position, attackRange);
 

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TowerHealth : MonoBehaviour, IDamageable
 {
-    public event Action<float, float> OnHealthChanged; // Current, Max
+    public event Action<float, float> OnHealthChanged; 
     public event Action OnTowerDestroyed;
 
     [Header("Ссылки на систему прокачки")]
@@ -16,16 +16,14 @@ public class TowerHealth : MonoBehaviour, IDamageable
     {
         if (playerStats != null)
         {
-            // Берем стартовое значение здоровья из PlayerStats
             maxHealth = playerStats.GetStat(StatType.Health);
 
-            // Подписываемся на событие изменения статов (если игрок прокачает здоровье)
             playerStats.OnStatChanged += HandleStatChanged;
         }
         else
         {
             Debug.LogError("[TowerHealth] Не назначена ссылка на PlayerStats!");
-            maxHealth = 100f; // Резервное значение
+            maxHealth = 100f; 
         }
 
         CurrentHealth = maxHealth;
@@ -34,11 +32,7 @@ public class TowerHealth : MonoBehaviour, IDamageable
 
     private void OnDestroy()
     {
-        // Отписываемся от событий во избежание утечек памяти
-        if (playerStats != null)
-        {
-            playerStats.OnStatChanged -= HandleStatChanged;
-        }
+       playerStats.OnStatChanged -= HandleStatChanged;
     }
 
     private void HandleStatChanged(StatType statType, float newValue)
@@ -48,11 +42,8 @@ public class TowerHealth : MonoBehaviour, IDamageable
             float oldMax = maxHealth;
             maxHealth = newValue;
 
-            // Разница между новым и старым максимумом
             float increase = maxHealth - oldMax;
 
-            // Увеличиваем текущее здоровье на величину прироста макс. здоровья
-            // (или можно полностью восстанавливать CurrentHealth = maxHealth при покупке)
             CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + increase);
 
             OnHealthChanged?.Invoke(CurrentHealth, maxHealth);

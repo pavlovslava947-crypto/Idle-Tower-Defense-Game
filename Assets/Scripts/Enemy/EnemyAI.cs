@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.AI; // Обязательно добавляем для работы с NavMesh
+using UnityEngine.AI; 
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class EnemyAI : MonoBehaviour
@@ -43,7 +43,6 @@ public class EnemyAI : MonoBehaviour
             _towerTarget = towerObj.transform;
             _towerDamageable = towerObj.GetComponent<IDamageable>();
 
-            // Задаем конечную точку маршрута для NavMeshAgent
             _agent.SetDestination(_towerTarget.position);
         }
         else
@@ -56,7 +55,6 @@ public class EnemyAI : MonoBehaviour
     {
         damage = newDamage;
 
-        // Синхронизируем скорость со скриптом NavMeshAgent
         if (_agent != null)
         {
             _agent.speed = newSpeed;
@@ -73,11 +71,9 @@ public class EnemyAI : MonoBehaviour
 
         if (_isAttacking)
         {
-            // Стоим на месте, смотрим на башню и бьем по кулдауну
             _agent.isStopped = true;
             RotateTowardsOnly(_towerTarget.position);
 
-            // Тикаем таймер атаки
             _attackTimer += Time.deltaTime;
             if (_attackTimer >= attackInterval)
             {
@@ -85,15 +81,14 @@ public class EnemyAI : MonoBehaviour
                 _towerDamageable.TakeDamage(damage);
                 _anim.SetPunch();
             }
-            return; // Выходим из Update, дальше код движения не выполняем!
 
+            return; 
         }
 
         float distance = Vector3.Distance(transform.position, _towerTarget.position);
 
         if (distance <= attackRange)
         {
-            // Переключаем в режим атаки навсегда
             _isAttacking = true;
             _agent.isStopped = true;
         }

@@ -12,7 +12,7 @@ public class HealthBarUI : MonoBehaviour
     private Tweener _healthTweener;
     private float _health;
     private float _maxHealth;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Awake()
     {
 

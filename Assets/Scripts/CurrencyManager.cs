@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 public class CurrencyManager : MonoBehaviour
 {
-    // Синглтон/Статический доступ для быстрого обращения (в дальнейшем можно заинжектить через DI/ServiceLocator)
     public static CurrencyManager Instance { get; private set; }
 
     public event Action<int> OnCoinsChanged;
@@ -23,13 +22,6 @@ public class CurrencyManager : MonoBehaviour
         }
         Instance = this;
     }
-    // ДОБАВЛЯЕМ ЭТОТ МЕТОД ДЛЯ ТЕСТОВ
-    private void Start()
-    {
-        // Выдаем 1000 монет на старте игры для тестирования прокачки
-        AddCoins(0);
-    }
-
     public void AddCoins(int amount)
     {
         if (amount <= 0)

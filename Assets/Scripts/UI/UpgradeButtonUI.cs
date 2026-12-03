@@ -1,4 +1,4 @@
-using TMPro; // Подключаем TextMeshPro
+using TMPro; 
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,11 +10,11 @@ public class UpgradeButtonUI : MonoBehaviour
     [SerializeField] private CurrencyManager _currencyManager;
 
     [Header("Настройки прокачки")]
-    [SerializeField] private StatType statToUpgrade; // Выбор стата в Инспекторе
+    [SerializeField] private StatType statToUpgrade; 
     [SerializeField] private int currentCost = 20;
     public int CurrentCost => currentCost;
     [SerializeField] private float upgradeAmount = 5f;
-    [SerializeField] private int costIncreasePerLevel = 15; // Прогрессия цены
+    [SerializeField] private int costIncreasePerLevel = 15; 
 
     [Header("UI Элементы")]
     [SerializeField] private TextMeshProUGUI costText;
@@ -50,12 +50,10 @@ public class UpgradeButtonUI : MonoBehaviour
 
     private void OnButtonClicked()
     {
-        // Пытаемся купить апгрейд
         bool success = upgradeManager.ProcessUpgrade(statToUpgrade, currentCost, upgradeAmount);
 
         if (success)
         {
-            // Если купили успешно, увеличиваем цену для следующей покупки
             currentCost += costIncreasePerLevel;
             UpdateUIText();
         }

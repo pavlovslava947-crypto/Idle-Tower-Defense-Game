@@ -11,8 +11,8 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private List<EnemyData> enemyTypes = new List<EnemyData>();
 
     [Header("Настройки спавна вокруг башни")]
-    [SerializeField] private float spawnRadius = 20f; // Дистанция от башни
-    [SerializeField] private float spawnDelay = 0.5f;   // Пауза между спавном отдельных врагов
+    [SerializeField] private float spawnRadius = 20f; 
+    [SerializeField] private float spawnDelay = 0.5f;
 
     [Header("Базовый Баланс (Волна 1)")]
     [SerializeField] private int baseEnemyCount = 5;
@@ -35,7 +35,6 @@ public class WaveManager : MonoBehaviour
     [SerializeField] RuinedTowerSpawner _ruinedTowerSpawner;
     [SerializeField] private CurrentWave _wave;
 
-    // Состояние
     private int _currentWave = 0;
     public int CurrentWave => _currentWave;
     private int _activeEnemiesCount = 0;
@@ -81,10 +80,8 @@ public class WaveManager : MonoBehaviour
     {
         _isWaveSpawning = true;
 
-        // Пауза перед началом новой волны
         yield return new WaitForSeconds(pauseBetweenWaves);
 
-        // 1. Рассчитываем количество врагов в текущей волне по экспоненте
         int enemiesToSpawn = Mathf.RoundToInt(baseEnemyCount * Mathf.Pow(countGrowthFactor, _currentWave - 1));
         _activeEnemiesCount = enemiesToSpawn;
 
@@ -101,39 +98,32 @@ public class WaveManager : MonoBehaviour
     {
         if (enemyTypes == null || enemyTypes.Count == 0)
         {
-            Debug.LogError("[WaveManager] Список типы врагов (Enemy Types) пуст!");
+            Debug.LogError("[WaveManager] Список типы врагов (Enemy Types) пуст");
             return;
         }
 
-        // Выбираем тип врага по весу спавна (Weighted Random)
         EnemyData selectedData = GetRandomEnemyType();
         if (selectedData == null || selectedData.enemyPrefab == null) return;
 
-        // Расчет позиции спавна на окружности (плоскость XZ)
 
         if (towerTransform == null) return;
 
         Vector3 spawnPosition = GetRandomPointOnCircle(towerTransform.position, spawnRadius);
 
 
-        // Спавним объект
         GameObject enemyObj = Instantiate(selectedData.enemyPrefab, spawnPosition, Quaternion.identity);
 
-        // 2. Рассчитываем экспоненциальные характеристики врага
         float scaledHealth = selectedData.baseHealth * Mathf.Pow(healthGrowthFactor, _currentWave - 1);
         float scaledDamage = selectedData.baseDamage * Mathf.Pow(damageGrowthFactor, _currentWave - 1);
         float scaledSpeed = Mathf.Min(selectedData.baseSpeed * Mathf.Pow(speedGrowthFactor, _currentWave - 1), maxEnemySpeed);
 
-        // Передаем рассчитанные параметры врагу
         if (enemyObj.TryGetComponent(out DummyEnemy enemyComponent))
         {
             enemyComponent.Initialize(scaledHealth, scaledDamage, scaledSpeed);
-            // Подписываемся на смерть врага для отслеживания счетчика
             enemyComponent.OnEnemyDied += OnEnemyKilled;
         }
         else
         {
-            // Резервное отслеживание через триггер уничтожения
             EnemyDeathNotifier notifier = enemyObj.AddComponent<EnemyDeathNotifier>();
             notifier.Init(this, scaledHealth, scaledDamage, scaledSpeed);
         }
@@ -164,10 +154,8 @@ public class WaveManager : MonoBehaviour
 
     private Vector3 GetRandomPointOnCircle(Vector3 center, float radius)
     {
-        // Случайный угол в радианах
         float angle = Random.Range(0f, Mathf.PI * 2f);
 
-        // Точка на плоскости XZ (сохраняем высоту башни)
         float x = center.x + radius * Mathf.Cos(angle);
         float z = center.z + radius * Mathf.Sin(angle);
 
@@ -178,12 +166,10 @@ public class WaveManager : MonoBehaviour
     {
         _activeEnemiesCount--;
 
-        // Если все враги спавнились и все убиты — начинаем следующую волну
         if (_activeEnemiesCount <= 0 && !_isWaveSpawning && !_bossSpawner.IsSpawned)
         {
             StartNextWave();
         }
-
     }
 
     public void UpdateWaveUI()
@@ -211,11 +197,8 @@ public class WaveManager : MonoBehaviour
         this.enabled = false;
     }
 
-
-
     private void OnDrawGizmosSelected()
     {
-        // Визуализация радиуса спавна в редакторе Unity
         if (towerTransform != null)
         {
             Gizmos.color = Color.red;

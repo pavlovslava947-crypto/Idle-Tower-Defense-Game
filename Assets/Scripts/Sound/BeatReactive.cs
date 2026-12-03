@@ -4,8 +4,8 @@ public class BeatReactive : MonoBehaviour
 {
     [Header("Настройки звука")]
     public AudioSource audioSource;
-    [SerializeField] private float beatThreshold = 0.25f; // Порог срабатывания (подберите под трек)
-    [SerializeField] private float sensitivity = 2.0f;    // Усиление сигнала
+    [SerializeField] private float beatThreshold = 0.25f; 
+    [SerializeField] private float sensitivity = 2.0f;    
 
     [Header("Настройки эффекта")]
     [SerializeField] private Vector3 beatScale = new Vector3(1.5f, 1.5f, 1.5f);
@@ -29,7 +29,6 @@ public class BeatReactive : MonoBehaviour
 
     void Update()
     {
-        // Защита от пустого источника или паузы при перезагрузке сцены
         if (audioSource == null || !audioSource.isPlaying || audioSource.clip == null)
         {
             transform.localScale = Vector3.Lerp(transform.localScale, initialScale, Time.deltaTime * smoothSpeed);
@@ -53,17 +52,14 @@ public class BeatReactive : MonoBehaviour
         int currentSample = audioSource.timeSamples;
         int totalSamples = audioSource.clip.samples;
 
-        // Защита от выхода за границы массива в самом конце трека
         if (currentSample + sampleData.Length >= totalSamples)
             return 0f;
 
-        // Читаем кусок звуковой волны напрямую из клипа (работает в WebGL)
         audioSource.clip.GetData(sampleData, currentSample);
 
         float sum = 0f;
         for (int i = 0; i < sampleData.Length; i++)
         {
-            // Берём квадрат амплитуды (RMS - среднеквадратичная громкость)
             sum += sampleData[i] * sampleData[i];
         }
 

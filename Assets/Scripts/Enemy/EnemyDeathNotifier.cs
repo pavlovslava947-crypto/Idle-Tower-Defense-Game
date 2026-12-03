@@ -8,7 +8,6 @@ public class EnemyDeathNotifier : MonoBehaviour
     {
         _waveManager = waveManager;
 
-        // Если есть DummyEnemy — применяем параметры
         if (TryGetComponent(out DummyEnemy enemy))
         {
             enemy.Initialize(health, damage, speed);
@@ -17,7 +16,6 @@ public class EnemyDeathNotifier : MonoBehaviour
 
     private void OnDestroy()
     {
-        // При удалении объекта (смерти) сообщаем менеджеру
         if (_waveManager != null)
         {
             _waveManager.OnEnemyKilled();

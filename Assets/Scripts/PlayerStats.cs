@@ -11,7 +11,6 @@ public enum StatType
 
 public class PlayerStats : MonoBehaviour
 {
-    // Инициализация базовых значений
     private Dictionary<StatType, float> stats = new Dictionary<StatType, float>()
     {
         { StatType.Health, 100f },
@@ -21,7 +20,7 @@ public class PlayerStats : MonoBehaviour
 
     [SerializeField] private ShootingAnim _shootingAnim;
 
-    // Событие для оповещения других систем (например, полоски здоровья) об изменениях
+   
     public event Action<StatType, float> OnStatChanged;
 
     public float GetStat(StatType statType)

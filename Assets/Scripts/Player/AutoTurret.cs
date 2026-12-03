@@ -4,25 +4,23 @@ using UnityEngine;
 public class AutoTurret : MonoBehaviour
 {
     [Header("Зависимости")]
-    [SerializeField] private PlayerStats playerStats; // Ссылка на систему прокачки
+    [SerializeField] private PlayerStats playerStats;
 
     [Header("Параметры стрельбы (Базовые/Фоллбэк)")]
     [SerializeField] private float damage = 10f;
-    [SerializeField] private float fireRate = 2f; // Выстрелов в секунду
+    [SerializeField] private float fireRate = 2f; 
     [SerializeField] private LayerMask enemyLayer;
 
     [Header("Точки и визуал")]
     [SerializeField] private Transform firePoint;
-    [SerializeField] private Transform rotatablePart; // Поворотная часть башни/юнита (опционально)
+    [SerializeField] private Transform rotatablePart; 
     [SerializeField] private float rotationSpeed = 10f;
 
     [Header("Визуализация Gizmos")]
-    [SerializeField] private float gizmoRayDuration = 0.1f; // Сколько секунд виден луч в эдиторе
+    [SerializeField] private float gizmoRayDuration = 0.1f; 
 
     private TargetSearcher _targetSearcher;
     private float _fireCooldown;
-
-    // Переменные для отрисовки последнего выстрела через Gizmos
     private Vector3 _lastRayStart;
     private Vector3 _lastRayEnd;
     private float _gizmoTimer;
@@ -34,11 +32,10 @@ public class AutoTurret : MonoBehaviour
 
     private void Start()
     {
-        // Подписываемся на события изменения характеристик
         if (playerStats != null)
         {
             playerStats.OnStatChanged += HandleStatChanged;
-            UpdateStats(); // Инициализируем стартовые значения из PlayerStats
+            UpdateStats(); 
         }
     }
 
@@ -53,7 +50,6 @@ public class AutoTurret : MonoBehaviour
 
     private void HandleStatChanged(StatType statType, float newValue)
     {
-        // При любом изменении обновляем параметры турели
         UpdateStats();
     }
 
@@ -61,7 +57,6 @@ public class AutoTurret : MonoBehaviour
     {
         if (playerStats == null) return;
 
-        // Обновляем урон и скорострельность из единого источника данных
         damage = playerStats.GetStat(StatType.Damage);
         fireRate = playerStats.GetStat(StatType.FireRate);
     }
@@ -74,18 +69,15 @@ public class AutoTurret : MonoBehaviour
 
         if (target == null) return;
 
-        // Поворот в сторону цели
         RotateTowards(target.position);
 
-        // Стрельба по готовности
+       
         if (_fireCooldown <= 0f)
         {
             Shoot(target);
-            // Избегаем деления на ноль, если fireRate вдруг станет 0
             _fireCooldown = fireRate > 0f ? 1f / fireRate : 0.5f;
         }
 
-        // Таймер отрисовки Gizmos
         if (_gizmoTimer > 0)
         {
             _gizmoTimer -= Time.deltaTime;
@@ -98,7 +90,6 @@ public class AutoTurret : MonoBehaviour
 
         Vector3 direction = (targetPosition - rotatablePart.position).normalized;
         direction.y = 0;
-          // Игнорируем наклон по Y (для Top-Down башен)
 
         if (direction != Vector3.zero)
         {
@@ -111,7 +102,6 @@ public class AutoTurret : MonoBehaviour
     {
         Vector3 origin = firePoint != null ? firePoint.position : transform.position;
 
-        // Определяем точку прицеливания (грудь/центр)
         Vector3 targetAimPosition = target.position;
         if (target.TryGetComponent<ITargetable>(out var targetable))
         {
@@ -128,7 +118,6 @@ public class AutoTurret : MonoBehaviour
 
             if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
             {
-                // Наносится актуальный урон, пересчитанный из PlayerStats!
                 damageable.TakeDamage(damage);
             }
 
@@ -143,7 +132,6 @@ public class AutoTurret : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        // Отрисовка траектории выстрела в Scene View
         if (_gizmoTimer > 0)
         {
             Gizmos.color = Color.red;

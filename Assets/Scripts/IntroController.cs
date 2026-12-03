@@ -23,10 +23,6 @@ public class IntroController : MonoBehaviour
         _videoPlayer.url = $"{folderPath}/{_videoFileName}";
         Debug.Log($"[Intro] Пытаюсь загрузить видео по адресу: {_videoPlayer.url}");
 
-#if UNITY_WEBGL && !UNITY_EDITOR
-        _videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
-#endif
-
         _videoPlayer.prepareCompleted += OnVideoPrepared;
         _videoPlayer.errorReceived += OnVideoError;
         _videoPlayer.Prepare();
