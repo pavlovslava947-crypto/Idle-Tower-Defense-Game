@@ -3333,7 +3333,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -11.54, y: -26.400024}
+  m_AnchoredPosition: {x: -11.54, y: -26.400146}
   m_SizeDelta: {x: 214.2, y: 60.299988}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1028261251
@@ -3418,7 +3418,7 @@ GameObject:
   - component: {fileID: 1067769828}
   m_Layer: 0
   m_Name: SoundManager
-  m_TagString: Untagged
+  m_TagString: SFX
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5006,7 +5006,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 27.900024}
+  m_AnchoredPosition: {x: 0, y: 27.900146}
   m_SizeDelta: {x: 1930, y: 1075}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1651558616
@@ -6636,6 +6636,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbf9b1b44b24f3a489665f1f23171e8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuLoader
+  _menu: MainMenuScene
+  _gamePlay: GamePlay
   _designScene: Enviroment
 --- !u!114 &2071908788
 MonoBehaviour:
@@ -7372,6 +7374,22 @@ PrefabInstance:
     - target: {fileID: 583681067614297464, guid: 8535a3c516c0a4347a36075b783468cd, type: 3}
       propertyPath: rotationSpeed
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 583681067614297464, guid: 8535a3c516c0a4347a36075b783468cd, type: 3}
+      propertyPath: _maxShootAngle
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 583681067614297464, guid: 8535a3c516c0a4347a36075b783468cd, type: 3}
+      propertyPath: _rotationSpeed
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 583681067614297464, guid: 8535a3c516c0a4347a36075b783468cd, type: 3}
+      propertyPath: _baseRotationSpeed
+      value: 8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 583681067614297464, guid: 8535a3c516c0a4347a36075b783468cd, type: 3}
+      propertyPath: _rotationMultiplier
+      value: 1.05
       objectReference: {fileID: 0}
     - target: {fileID: 716762733713840042, guid: 8535a3c516c0a4347a36075b783468cd, type: 3}
       propertyPath: m_Name

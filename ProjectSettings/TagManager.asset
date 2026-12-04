@@ -9,6 +9,7 @@ TagManager:
   - CashPoint
   - CurrentStar
   - Cash
+  - SFX
   layers:
   - Default
   - TransparentFX

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(TargetSearcher))]
@@ -8,14 +9,14 @@ public class AutoTurret : MonoBehaviour
 
     [Header("Параметры стрельбы (Базовые/Фоллбэк)")]
     [SerializeField] private float damage = 10f;
-    [SerializeField] private float fireRate = 2f; 
+    [SerializeField] private float fireRate = 2f;
     [SerializeField] private LayerMask enemyLayer;
+    [SerializeField] private float _rotationSpeed = 10f;
+    [SerializeField] private float _maxShootAngle = 1f;
 
     [Header("Точки и визуал")]
     [SerializeField] private Transform firePoint;
     [SerializeField] private Transform rotatablePart; 
-    [SerializeField] private float rotationSpeed = 10f;
-
     [Header("Визуализация Gizmos")]
     [SerializeField] private float gizmoRayDuration = 0.1f; 
 
@@ -41,7 +42,6 @@ public class AutoTurret : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Обязательно отписываемся от события при уничтожении объекта
         if (playerStats != null)
         {
             playerStats.OnStatChanged -= HandleStatChanged;
@@ -60,6 +60,7 @@ public class AutoTurret : MonoBehaviour
         damage = playerStats.GetStat(StatType.Damage);
         fireRate = playerStats.GetStat(StatType.FireRate);
     }
+   
 
     private void Update()
     {
@@ -72,9 +73,9 @@ public class AutoTurret : MonoBehaviour
         RotateTowards(target.position);
 
        
-        if (_fireCooldown <= 0f)
+        if (_fireCooldown <= 0f && IsAimedAt(target.position))
         {
-            Shoot(target);
+            Shoot();
             _fireCooldown = fireRate > 0f ? 1f / fireRate : 0.5f;
         }
 
@@ -94,21 +95,32 @@ public class AutoTurret : MonoBehaviour
         if (direction != Vector3.zero)
         {
             Quaternion lookRotation = Quaternion.LookRotation(direction);
-            rotatablePart.rotation = Quaternion.Slerp(rotatablePart.rotation, lookRotation, Time.deltaTime * rotationSpeed);
+            rotatablePart.rotation = Quaternion.Slerp(rotatablePart.rotation, lookRotation, Time.deltaTime * _rotationSpeed);
         }
     }
 
-    private void Shoot(Transform target)
+    private bool IsAimedAt(Vector3 targetPosition)
     {
-        Vector3 origin = firePoint != null ? firePoint.position : transform.position;
+        Transform aimTransform = rotatablePart != null ? rotatablePart : transform;
 
-        Vector3 targetAimPosition = target.position;
-        if (target.TryGetComponent<ITargetable>(out var targetable))
-        {
-            targetAimPosition = targetable.AimPosition;
-        }
+        Vector3 directionToTarget = targetPosition - aimTransform.position;
+        directionToTarget.y = 0;
 
-        Vector3 direction = (targetAimPosition - origin).normalized;
+        Vector3 forward = aimTransform.forward;
+        forward.y = 0;
+
+        if (aimTransform.position == Vector3.zero) return true;
+
+        float angle = Vector3.Angle(forward, directionToTarget);
+        return angle <= _maxShootAngle;
+    }
+
+    private void Shoot()
+    {
+        Transform shootOrigin = firePoint != null ? firePoint : (rotatablePart != null ? rotatablePart : transform);
+        Vector3 origin = shootOrigin.position;
+
+        Vector3 direction = shootOrigin.forward;
 
         _lastRayStart = origin;
 
@@ -120,7 +132,6 @@ public class AutoTurret : MonoBehaviour
             {
                 damageable.TakeDamage(damage);
             }
-
         }
         else
         {
@@ -129,6 +140,7 @@ public class AutoTurret : MonoBehaviour
 
         _gizmoTimer = gizmoRayDuration;
     }
+
 
     private void OnDrawGizmos()
     {

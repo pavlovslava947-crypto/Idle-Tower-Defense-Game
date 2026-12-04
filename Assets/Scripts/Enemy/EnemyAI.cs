@@ -8,6 +8,8 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float damage = 10f;
     [SerializeField] private float attackInterval = 1.0f;
     [SerializeField] private float attackRange = 2.0f;
+    [Header("Анимация")]
+    [SerializeField] private float runThreshold = 4.0f;
     private ZombieAnimation _anim;
 
 
@@ -58,6 +60,12 @@ public class EnemyAI : MonoBehaviour
         if (_agent != null)
         {
             _agent.speed = newSpeed;
+        }
+
+        if(_anim != null)
+        {
+            float animMultiplier = newSpeed > runThreshold ? (newSpeed / runThreshold) : 1f;
+            _anim.SetAnimSpeed(animMultiplier);
         }
     }
 

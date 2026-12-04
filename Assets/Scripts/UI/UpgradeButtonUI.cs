@@ -27,19 +27,17 @@ public class UpgradeButtonUI : MonoBehaviour
     private void Awake()
     {
         upgradeButton = GetComponent<Button>();
-        UpdateUIText();
-    }
-
-    private void Start()
-    {
-        _currencyManager.OnCoinsChanged += ChangeButtonColor;
         _buttonImage = upgradeButton.GetComponent<Image>();
         _baseButtonColor = _buttonImage.color;
+        UpdateUIText();
     }
 
     private void OnEnable()
     {
         upgradeButton.onClick.AddListener(OnButtonClicked);
+        _currencyManager.OnCoinsChanged += ChangeButtonColor;
+
+        ChangeButtonColor(_currencyManager.Coins);
     }
 
     private void OnDisable()
@@ -56,6 +54,7 @@ public class UpgradeButtonUI : MonoBehaviour
         {
             currentCost += costIncreasePerLevel;
             UpdateUIText();
+            ChangeButtonColor(_currencyManager.Coins);
         }
     }
 

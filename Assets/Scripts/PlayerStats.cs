@@ -1,4 +1,4 @@
- using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,12 +15,12 @@ public class PlayerStats : MonoBehaviour
     {
         { StatType.Health, 100f },
         { StatType.Damage, 15f },
-        { StatType.FireRate, 1f }
+        { StatType.FireRate, 1f },
     };
 
     [SerializeField] private ShootingAnim _shootingAnim;
 
-   
+
     public event Action<StatType, float> OnStatChanged;
 
     public float GetStat(StatType statType)

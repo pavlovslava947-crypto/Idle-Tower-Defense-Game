@@ -4,13 +4,15 @@ public class ZombiesSounds : MonoBehaviour
 {
     [SerializeField] private float _firstRange;
     [SerializeField] private float _secondRange;
-     private AudioSource _source;
+     private GameObject _sourceObj;
+    private AudioSource _audioSource;
     private float maxTime;
     private float Timer;
 
     private void Awake()
     {
-        _source = FindAnyObjectByType<AudioSource>();
+        _sourceObj = GameObject.FindWithTag("SFX");
+        _audioSource = _sourceObj.GetComponent<AudioSource>();
     }
     void Start()
     {
@@ -34,7 +36,7 @@ public class ZombiesSounds : MonoBehaviour
     }
     void PlaySound()
     {
-        if (_source != null && Timer <= 0 && !_source.isPlaying)
+        if (_sourceObj != null && Timer <= 0 && !_audioSource.isPlaying)
         {
             SoundManager.Instance.RandomPlay(7, 9);
             maxTime = Random.Range(_firstRange, _secondRange);

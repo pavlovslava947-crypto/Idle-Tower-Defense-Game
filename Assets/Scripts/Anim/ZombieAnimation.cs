@@ -15,6 +15,11 @@ public class ZombieAnimation : MonoBehaviour
         _animator.SetFloat("Speed", normalizedSpeed, 0.1f, Time.deltaTime);
     }
 
+    public void SetAnimSpeed(float multiplier)
+    {
+        _animator.SetFloat("AnimSpeed", multiplier);
+    }
+
     public void SetPunch()
     {
         _animator.SetTrigger("Punch");
